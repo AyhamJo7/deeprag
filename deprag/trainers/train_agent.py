@@ -8,6 +8,7 @@ from ..models.agent import DeepRAGAgent
 from ..models.dsi import DSI
 from ..rl.ppo import DeepRAGPPOTrainer
 from ..rl.rollout import rollout
+from ..utils.batching import rotating_batch_indices
 from ..utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -35,7 +36,9 @@ def train_agent(config: DeepRAGConfig):
     # Training loop
     for step in tqdm(range(config.train.max_steps), desc="PPO Steps"):
         # Create a batch of queries
-        batch = dataset.select(range(config.train.batch_size))
+        batch = dataset.select(
+            rotating_batch_indices(step, config.train.batch_size, len(dataset))
+        )
         queries = [item["question"] for item in batch]
 
         # Generate trajectories
