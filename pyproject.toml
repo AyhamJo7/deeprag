@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "deeprag"
 version = "0.1.0"
 authors = [
-    { name = "Your Name", email = "you@example.com" },
+    { name = "AyhamJo7" },
 ]
 description = "A framework for End-to-End Differentiable RAG."
 readme = "README.md"
