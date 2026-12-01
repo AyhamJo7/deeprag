@@ -9,7 +9,7 @@ All training and evaluation runs are configured via YAML files located in `depra
 You can override any setting from the command line using Hydra's syntax. For example, to change the learning rate:
 
 ```bash
-python cli.py train-dsi training.learning_rate=1.0e-4
+deeprag train-dsi train.learning_rate=1.0e-4
 ```
 
 ## Commands
@@ -20,7 +20,7 @@ This command prepares the datasets and document stores.
 
 **Usage:**
 ```bash
-python cli.py prepare-data --config-name=data/<dataset_name>
+deeprag prepare-data --config-name=data/<dataset_name>
 ```
 
 -   `dataset_name`: Can be `hotpotqa` or `synthetic`.
@@ -33,12 +33,12 @@ Pre-trains the Differentiable Search Index.
 
 **Usage:**
 ```bash
-python cli.py train-dsi [hydra overrides]
+deeprag train-dsi [hydra overrides]
 ```
 
 **Example:**
 ```bash
-python cli.py train-dsi data=hotpotqa model=dsi_small training.batch_size=64
+deeprag train-dsi data=hotpotqa model=dsi_small train.batch_size=64
 ```
 
 ### `train-agent`
@@ -47,12 +47,12 @@ Trains the agent using PPO.
 
 **Usage:**
 ```bash
-python cli.py train-agent [hydra overrides]
+deeprag train-agent [hydra overrides]
 ```
 
 **Example:**
 ```bash
-python cli.py train-agent data=hotpotqa model=agent_small train=agent_ppo
+deeprag train-agent data=hotpotqa model=agent_small train=agent_ppo
 ```
 
 ### `evaluate-model`
@@ -61,7 +61,7 @@ Evaluates a trained model.
 
 **Usage:**
 ```bash
-python cli.py evaluate-model [hydra overrides]
+deeprag evaluate-model [hydra overrides]
 ```
 
 This command will load a checkpoint, run inference on the test set, and compute metrics like Exact Match, F1, and average retrievals per query.

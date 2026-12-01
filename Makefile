@@ -27,8 +27,8 @@ test:
 
 train:
 	@echo "Running a sample DSI pre-training job..."
-	python cli.py train-dsi --config-name=train/dsi_pretrain data=synthetic model=dsi_small training.max_steps=10
+	deeprag train-dsi data=synthetic model=dsi_small train=dsi_pretrain train.max_steps=10
 
 evaluate:
 	@echo "Running a sample evaluation..."
-	python cli.py evaluate-model
+	deeprag evaluate-model

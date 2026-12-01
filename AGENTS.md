@@ -24,7 +24,7 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev,viz]"
 pytest -k "smoke or unit"
-python cli.py train-dsi --config-name=train/dsi_pretrain data=synthetic model=dsi_small training.max_steps=10
+deeprag train-dsi train=dsi_pretrain data=synthetic model=dsi_small train.max_steps=10
 ```
 
 Use small synthetic-data smoke runs before launching expensive training.
