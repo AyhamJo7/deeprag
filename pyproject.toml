@@ -55,3 +55,8 @@ viz = [
     "matplotlib",
     "numpy",
 ]
+
+[tool.ruff.lint]
+# Explicit rule set (the long-standing ruff default). CI installs the newest ruff, whose
+# default selection keeps growing; pinning it keeps lint results independent of the version.
+select = ["E4", "E7", "E9", "F"]
